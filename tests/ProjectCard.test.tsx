@@ -43,3 +43,14 @@ describe("ProjectCard preview", () => {
     expect(screen.queryByTitle("Preview of Demo")).toBeNull();
   });
 });
+
+describe("ProjectCard preview accessibility", () => {
+  it("keeps the embedded site outside the link and hidden from screen readers", () => {
+    render(<ProjectCard project={project} />);
+    const frame = screen.getByTitle("Preview of Demo");
+
+    expect(frame.closest("a")).toBeNull();
+    expect(frame.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("link", { name: "Open Demo" }).getAttribute("href")).toBe(project.demoUrl);
+  });
+});

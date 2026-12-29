@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function CopyButton({ text, label }: { text: string; label: string }) {
   const [status, setStatus] = useState(label);
+
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
     try {
@@ -12,7 +16,8 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
     } catch {
       setStatus("Could not copy");
     }
-    setTimeout(() => setStatus(label), 2000);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus(label), 2000);
   };
 
   return (

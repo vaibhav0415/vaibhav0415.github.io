@@ -43,7 +43,10 @@ export function ParticleGlobe({ className }: { className?: string }) {
 
     if (still) {
       draw();
-      return;
+      // No animation loop here, so redraw when the theme class changes.
+      const themeObserver = new MutationObserver(draw);
+      themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
+      return () => themeObserver.disconnect();
     }
 
     const onPointerMove = (event: PointerEvent) => {

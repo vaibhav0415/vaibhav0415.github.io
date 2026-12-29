@@ -3,21 +3,25 @@ import { ExternalLink } from "./ExternalLink";
 /** A browser-style window showing the deployed site, with its address. */
 export function LivePreview({ title, url }: { title: string; url: string }) {
   return (
-    <ExternalLink href={url} aria-label={`Open ${title}`} className="block overflow-hidden rounded-lg border border-border">
+    <div className="relative overflow-hidden rounded-lg border border-border">
       <div className="truncate border-b border-border px-3 py-1.5 font-mono text-xs text-muted">
         {new URL(url).hostname}
       </div>
       <div className="relative aspect-video overflow-hidden bg-background">
-        {/* Rendered at 4x and scaled down, so the site shows its desktop layout. */}
+        {/* Rendered at 4x and scaled down, so the site shows its desktop layout.
+            Decorative only, so it is hidden from keyboard and screen readers. */}
         <iframe
           src={url}
           title={`Preview of ${title}`}
           loading="lazy"
           tabIndex={-1}
+          aria-hidden
           sandbox="allow-scripts allow-same-origin"
           className="pointer-events-none absolute top-0 left-0 h-[400%] w-[400%] origin-top-left scale-25"
         />
       </div>
-    </ExternalLink>
+      {/* The link covers the preview instead of wrapping the iframe. */}
+      <ExternalLink href={url} aria-label={`Open ${title}`} className="absolute inset-0" />
+    </div>
   );
 }

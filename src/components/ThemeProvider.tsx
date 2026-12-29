@@ -9,7 +9,7 @@ const scriptProps = typeof window === "undefined" ? undefined : { type: "applica
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
-    <NextThemesProvider attribute="class" defaultTheme="system" enableSystem scriptProps={scriptProps}>
+    <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem={false} scriptProps={scriptProps}>
       {children}
     </NextThemesProvider>
   );

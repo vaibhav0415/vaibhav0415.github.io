@@ -15,7 +15,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(ref.current, {
-          autoAlpha: 0,
+          opacity: 0,
           y: 32,
           duration: 0.7,
           ease: "power2.out",
