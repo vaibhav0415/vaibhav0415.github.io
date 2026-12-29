@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { TagList } from "@/components/TagList";
-import { profile, skillGroups, timeline } from "@/data/profile";
+import { certifications, profile, skillGroups, timeline } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 export default function Home() {
@@ -43,14 +43,29 @@ export default function Home() {
 
         <Section id="experience" title="Experience and education">
           <ol className="space-y-8 border-l border-border pl-6">
-            {timeline.map(({ title, place, detail }) => (
+            {timeline.map(({ title, place, period, detail }) => (
               <li key={title}>
                 <h3 className="font-semibold">{title}</h3>
-                <p className="text-accent">{place}</p>
+                <p className="text-accent">
+                  {place} · {period}
+                </p>
                 <p className="text-sm text-muted">{detail}</p>
               </li>
             ))}
           </ol>
+        </Section>
+
+        <Section id="certifications" title="Certifications">
+          <ul className="space-y-3">
+            {certifications.map(({ title, issuer, url }) => (
+              <li key={url}>
+                <ExternalLink href={url} className="font-medium hover:text-accent">
+                  {title}
+                </ExternalLink>
+                <span className="text-muted"> · {issuer}</span>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="contact" title="Get in touch">
@@ -58,7 +73,7 @@ export default function Home() {
           <a href={`mailto:${profile.email}`} className="inline-block rounded-full bg-accent px-6 py-3 font-medium text-background hover:opacity-90">
             {profile.email}
           </a>
-          <ul className="mt-6 flex gap-6">
+          <ul className="mt-6 flex flex-wrap gap-6">
             {profile.links.map(({ label, url }) => (
               <li key={label}>
                 <ExternalLink href={url} className="text-muted hover:text-accent">

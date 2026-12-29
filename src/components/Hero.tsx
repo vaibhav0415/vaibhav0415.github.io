@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Profile } from "@/data/types";
+import { ExternalLink } from "./ExternalLink";
 
 export function Hero({ profile }: { profile: Profile }) {
   const initials = profile.name.split(" ").map((word) => word[0]).join("");
@@ -19,10 +20,15 @@ export function Hero({ profile }: { profile: Profile }) {
           <a href="#contact" className="rounded-full border border-border px-6 py-3 font-medium hover:border-accent">
             Contact me
           </a>
+          {profile.resumeUrl && (
+            <ExternalLink href={profile.resumeUrl} className="rounded-full border border-border px-6 py-3 font-medium hover:border-accent">
+              Résumé
+            </ExternalLink>
+          )}
         </div>
       </div>
       {profile.photo ? (
-        <Image src={profile.photo} alt={profile.name} width={224} height={224} priority className="rise rounded-full" />
+        <Image src={profile.photo} alt={profile.name} width={224} height={224} priority className="rise size-40 shrink-0 rounded-full border-2 border-accent object-cover sm:size-56" />
       ) : (
         <div aria-hidden className="rise flex size-40 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-surface text-5xl font-bold sm:size-56">
           {initials}

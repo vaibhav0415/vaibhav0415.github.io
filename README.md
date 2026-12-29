@@ -22,7 +22,8 @@ npm run lint && npm test && npm run build && npm run typecheck
 | Name, about, links, skills, experience | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
 
-- Photo: put it in `public/` and set `photo: "/me.jpg"` in the profile.
+- Photo: follows the GitHub profile picture.
+- Résumé: set `resumeUrl` in the profile to a shareable link.
 - Project screenshot: put it in `public/projects/` and set `image` on the project.
 
 ## Deploy
