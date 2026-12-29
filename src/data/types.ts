@@ -22,8 +22,11 @@ export interface Profile {
   links: { label: string; url: string }[];
 }
 
+export type SkillIconName = "code" | "layout" | "server" | "database" | "tools";
+
 export interface SkillGroup {
   title: string;
+  icon: SkillIconName;
   skills: string[];
 }
 

@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e0703a"/>
-      <stop offset="1" stop-color="#8f3412"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#tile)"/>
-  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11 19 24 46 37 19" stroke="#fff"/>
-    <path d="M27 19 40 46 53 19" stroke="#ffd9a0"/>
-    <!-- Redrawn on top so the two letters look woven together. -->
-    <path d="M28.500 36.650 33.500 26.270" stroke="#fff"/>
-  </g>
+  <rect width="64" height="64" rx="16" fill="#1c1917"/>
+  <!-- A folded-paper V: two lit faces and their shaded undersides. -->
+  <path d="M7 14h15l10 26v15z" fill="#ffb27a"/>
+  <path d="M57 14H42L32 40v15z" fill="#d95d22"/>
+  <path d="M22 14 32 40v15L22 27z" fill="#e8843f" opacity=".75"/>
+  <path d="M42 14 32 40v15l10-28z" fill="#8f3412" opacity=".75"/>
+  <path d="M32 9l6 8-6 8-6-8z" fill="#ffe2b8"/>
 </svg>

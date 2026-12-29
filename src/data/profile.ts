@@ -21,10 +21,15 @@ export const profile: Profile = {
 };
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Languages", skills: ["Go", "Java", "TypeScript", "Python", "C++"] },
-  { title: "Frontend", skills: ["React", "Angular", "Next.js", "Tailwind CSS"] },
-  { title: "Backend and cloud", skills: ["Node.js", "Express", "AWS Lambda", "API Gateway"] },
-  { title: "Data", skills: ["MongoDB", "DynamoDB", "SQL", "Pandas", "scikit-learn"] },
+  { title: "Languages", icon: "code", skills: ["Go", "Java", "TypeScript", "JavaScript", "Python", "C++"] },
+  { title: "Frontend", icon: "layout", skills: ["React", "Angular", "Next.js", "Tailwind CSS"] },
+  { title: "Backend and cloud", icon: "server", skills: ["REST APIs", "Node.js", "Express", "AWS Lambda", "API Gateway"] },
+  { title: "Data", icon: "database", skills: ["MongoDB", "DynamoDB", "SQL", "Pandas", "scikit-learn"] },
+  {
+    title: "Tools and CS fundamentals",
+    icon: "tools",
+    skills: ["Git", "GitHub", "Swagger", "Bruno", "Data Structures and Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
+  },
 ];
 
 export const timeline: TimelineEntry[] = [

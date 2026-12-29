@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
-import { TagList } from "@/components/TagList";
+import { SkillGrid } from "@/components/SkillGrid";
 import { Tilt } from "@/components/Tilt";
 import { Timeline } from "@/components/Timeline";
 import { certifications, profile, skillGroups, timeline } from "@/data/profile";
@@ -26,14 +26,7 @@ export default function Home() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {skillGroups.map(({ title, skills }) => (
-              <div key={title} className="space-y-3 rounded-2xl border border-border bg-surface p-6">
-                <h3 className="font-semibold">{title}</h3>
-                <TagList label={title} tags={skills} />
-              </div>
-            ))}
-          </div>
+          <SkillGrid groups={skillGroups} />
         </Section>
 
         <Section id="projects" title="Projects">
