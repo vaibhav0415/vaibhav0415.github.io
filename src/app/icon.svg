@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#b4461c"/>
-  <text x="32" y="42" font-family="Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle" fill="#fff">VV</text>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0703a"/>
+      <stop offset="1" stop-color="#8f3412"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tile)"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 19 24 46 37 19" stroke="#fff"/>
+    <path d="M27 19 40 46 53 19" stroke="#ffd9a0"/>
+    <!-- Redrawn on top so the two letters look woven together. -->
+    <path d="M28.500 36.650 33.500 26.270" stroke="#fff"/>
+  </g>
 </svg>

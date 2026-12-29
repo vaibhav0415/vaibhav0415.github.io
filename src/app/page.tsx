@@ -1,5 +1,5 @@
 import { Certifications } from "@/components/Certifications";
-import { ExternalLink } from "@/components/ExternalLink";
+import { Contact } from "@/components/Contact";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -54,21 +54,7 @@ export default function Home() {
           <Certifications items={certifications} />
         </Section>
 
-        <Section id="contact" title="Get in touch">
-          <p className="mb-6 text-muted">Have a role or a project in mind? Send me an email.</p>
-          <a href={`mailto:${profile.email}`} className="inline-block rounded-full bg-accent px-6 py-3 font-medium text-background hover:opacity-90">
-            {profile.email}
-          </a>
-          <ul className="mt-6 flex flex-wrap gap-6">
-            {profile.links.map(({ label, url }) => (
-              <li key={label}>
-                <ExternalLink href={url} className="text-muted hover:text-accent">
-                  {label}
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <Contact profile={profile} />
       </main>
       <footer className="border-t border-border py-8 text-center text-sm text-muted">
         © {profile.name}

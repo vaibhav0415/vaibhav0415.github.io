@@ -62,3 +62,9 @@ body {
     transform: translateY(24px);
   }
 }
+
+.contact-glow {
+  background:
+    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
+    var(--surface);
+}
