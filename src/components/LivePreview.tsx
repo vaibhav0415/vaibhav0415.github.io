@@ -9,13 +9,15 @@ export function LivePreview({ title, url }: { title: string; url: string }) {
       </div>
       <div className="relative aspect-video overflow-hidden bg-background">
         {/* Rendered at 4x and scaled down, so the site shows its desktop layout.
-            Decorative only, so it is hidden from keyboard and screen readers. */}
+            Decorative only: hidden from screen readers, and inert so the embedded
+            site cannot take focus and scroll this page. */}
         <iframe
           src={url}
           title={`Preview of ${title}`}
           loading="lazy"
           tabIndex={-1}
           aria-hidden
+          inert
           sandbox="allow-scripts allow-same-origin"
           className="pointer-events-none absolute top-0 left-0 h-[400%] w-[400%] origin-top-left scale-25"
         />

@@ -51,6 +51,7 @@ describe("ProjectCard preview accessibility", () => {
 
     expect(frame.closest("a")).toBeNull();
     expect(frame.getAttribute("aria-hidden")).toBe("true");
+    expect(frame.hasAttribute("inert")).toBe(true);
     expect(screen.getByRole("link", { name: "Open Demo" }).getAttribute("href")).toBe(project.demoUrl);
   });
 });
