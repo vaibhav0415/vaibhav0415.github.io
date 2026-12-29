@@ -11,6 +11,7 @@ export const profile: Profile = {
   email: "vv944445@gmail.com",
   // Follows the GitHub profile picture, so changing it there updates the site.
   photo: "https://github.com/vaibhav0415.png?size=480",
+  resumeUrl: "https://drive.google.com/file/d/1klafYWQfC6-Som-TndVIAxJBtnJqv4e0/view",
   links: [
     { label: "GitHub", url: "https://github.com/vaibhav0415" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/vaibhav2721" },

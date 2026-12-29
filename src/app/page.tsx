@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
+import { Tilt } from "@/components/Tilt";
 import { TagList } from "@/components/TagList";
 import { certifications, profile, skillGroups, timeline } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -36,7 +37,9 @@ export default function Home() {
         <Section id="projects" title="Projects">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
+              <Tilt key={project.title}>
+                <ProjectCard project={project} />
+              </Tilt>
             ))}
           </div>
         </Section>

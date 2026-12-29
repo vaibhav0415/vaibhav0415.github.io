@@ -31,3 +31,15 @@ describe("ProjectCard", () => {
     expect(screen.queryByRole("img")).toBeNull();
   });
 });
+
+describe("ProjectCard preview", () => {
+  it("lazy-loads the live site only when there is a demo", () => {
+    const { rerender } = render(<ProjectCard project={project} />);
+    const frame = screen.getByTitle("Preview of Demo");
+    expect(frame.getAttribute("src")).toBe(project.demoUrl);
+    expect(frame.getAttribute("loading")).toBe("lazy");
+
+    rerender(<ProjectCard project={{ ...project, demoUrl: undefined }} />);
+    expect(screen.queryByTitle("Preview of Demo")).toBeNull();
+  });
+});

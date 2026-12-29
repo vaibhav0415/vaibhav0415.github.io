@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/data/types";
 import { ExternalLink } from "./ExternalLink";
+import { LivePreview } from "./LivePreview";
 import { TagList } from "./TagList";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -8,8 +9,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:border-accent hover:shadow-xl hover:shadow-accent/10 motion-safe:hover:-translate-y-1">
-      {image && (
+      {/* A screenshot, when set, replaces the live preview. */}
+      {image ? (
         <Image src={image} alt={`Screenshot of ${title}`} width={640} height={360} className="rounded-lg" />
+      ) : (
+        demoUrl && <LivePreview title={title} url={demoUrl} />
       )}
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="text-muted">{description}</p>
