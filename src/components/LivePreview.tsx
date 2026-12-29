@@ -21,7 +21,7 @@ export function LivePreview({ title, url }: { title: string; url: string }) {
         />
       </div>
       {/* The link covers the preview instead of wrapping the iframe. */}
-      <ExternalLink href={url} aria-label={`Open ${title}`} className="absolute inset-0" />
+      <ExternalLink href={url} aria-label={`Open ${title}`} className="absolute inset-0 rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent" />
     </div>
   );
 }

@@ -35,18 +35,23 @@ export function ParticleGlobe({ className }: { className?: string }) {
       }
     };
 
-    const animate = () => {
-      yaw += 0.003;
+    // Based on the frame time, so the speed is the same at any refresh rate.
+    const animate = (time: number) => {
+      yaw = time * 0.00018;
       draw();
       frame = requestAnimationFrame(animate);
     };
 
     if (still) {
       draw();
-      // No animation loop here, so redraw when the theme class changes.
+      // No animation loop here, so redraw when the theme class or size changes.
       const themeObserver = new MutationObserver(draw);
       themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
-      return () => themeObserver.disconnect();
+      window.addEventListener("resize", draw);
+      return () => {
+        themeObserver.disconnect();
+        window.removeEventListener("resize", draw);
+      };
     }
 
     const onPointerMove = (event: PointerEvent) => {
@@ -54,9 +59,10 @@ export function ParticleGlobe({ className }: { className?: string }) {
       pointer.y = (event.clientY / window.innerHeight - 0.5) * -0.6;
     };
     // Only animate while the globe is on screen.
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       cancelAnimationFrame(frame);
-      if (entry.isIntersecting) animate();
+      // Several changes can arrive together; only the latest one is current.
+      if (entries[entries.length - 1].isIntersecting) frame = requestAnimationFrame(animate);
     });
     observer.observe(canvas);
     window.addEventListener("pointermove", onPointerMove);
