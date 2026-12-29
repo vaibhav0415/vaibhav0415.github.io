@@ -1,10 +1,12 @@
+import { Certifications } from "@/components/Certifications";
 import { ExternalLink } from "@/components/ExternalLink";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
-import { Tilt } from "@/components/Tilt";
 import { TagList } from "@/components/TagList";
+import { Tilt } from "@/components/Tilt";
+import { Timeline } from "@/components/Timeline";
 import { certifications, profile, skillGroups, timeline } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -45,30 +47,11 @@ export default function Home() {
         </Section>
 
         <Section id="experience" title="Experience and education">
-          <ol className="space-y-8 border-l border-border pl-6">
-            {timeline.map(({ title, place, period, detail }) => (
-              <li key={title}>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="text-accent">
-                  {place} · {period}
-                </p>
-                <p className="text-sm text-muted">{detail}</p>
-              </li>
-            ))}
-          </ol>
+          <Timeline entries={timeline} />
         </Section>
 
         <Section id="certifications" title="Certifications">
-          <ul className="space-y-3">
-            {certifications.map(({ title, issuer, url }) => (
-              <li key={url}>
-                <ExternalLink href={url} className="font-medium hover:text-accent">
-                  {title}
-                </ExternalLink>
-                <span className="text-muted"> · {issuer}</span>
-              </li>
-            ))}
-          </ul>
+          <Certifications items={certifications} />
         </Section>
 
         <Section id="contact" title="Get in touch">

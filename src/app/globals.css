@@ -3,21 +3,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
+  --background: #faf7f2;
   --surface: #ffffff;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --accent: #0f766e;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --border: #e7e0d5;
+  --accent: #b4461c;
+  --accent-soft: #92600a;
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #131316;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --accent: #2dd4bf;
+  --background: #141210;
+  --surface: #1d1a17;
+  --foreground: #f5f1ea;
+  --muted: #b3aba0;
+  --border: #322d27;
+  --accent: #f0915f;
+  --accent-soft: #f2c078;
 }
 
 @theme inline {
@@ -38,7 +40,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, var(--accent), #6366f1);
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
   background-clip: text;
   color: transparent;
 }
